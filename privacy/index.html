@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Snowed In · Privacy / Kar Tuttu · Gizlilik</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+  nav { margin: 1rem 0 2rem; }
+  nav a { margin-right: 1rem; }
+  code { font-size: .9em; }
+  hr { margin: 3rem 0; border: 0; border-top: 1px solid #8884; }
+  .date { opacity: .7; margin-top: 0; }
+</style>
+</head>
+<body>
+<nav><a href="#en" hreflang="en">English</a><a href="#tr" hreflang="tr">Türkçe</a></nav>
+
+<section id="en" lang="en">
+<h1>Snowed In · Privacy</h1>
+<p class="date">Last updated: November 18, 2026</p>
+<p>Snowed In (Kar Tuttu in Turkish) is a desktop app that draws snow on desktop files you haven't touched in a while. It does all of its work on your computer.</p>
+
+<h2>What does it look at?</h2>
+<ul>
+<li><strong>The position and bounds of desktop icons.</strong> Read-only, through Windows' own Shell interface (<code>IFolderView</code>) and the accessibility interface screen readers use (UI Automation). Icon names are only used in memory to match those two lists and are never written anywhere. The icon layout is never changed.</li>
+<li><strong>File dates.</strong> The last modified and created date of each item on the desktop. File contents are never opened or read.</li>
+<li><strong>The cursor position.</strong> Only the coordinates, to answer "is the cursor over the snow?". Clicks, keystrokes and anything you type are not watched; there is no keyboard or mouse hook.</li>
+</ul>
+
+<h2>What does it store?</h2>
+<p>Only on your computer, in <code>%APPDATA%\com.yasinsigirci.kartuttu\settings.json</code>:</p>
+<ul>
+<li>Your settings: when snow starts, whether shortcuts get snow, sound, hidden/visible, start with Windows.</li>
+<li>The piles you shoveled, when, and how many times in a row. File names and paths are not stored in plain text; only a short hash of the path (64-bit) is kept.</li>
+</ul>
+<p>The same folder holds a small error log (<code>log.txt</code>, at most two files, about 128 KB in total): when the app started and its version, and an error message if something goes wrong. No file names or paths are written. It is never sent anywhere; attach it yourself when reporting a problem, if you like.</p>
+<p>When you choose "Share image: save and copy", two PNGs (post and story size) are written to the <code>Pictures\Snowed In</code> folder and the post-size one is also copied to the clipboard. The images contain no file names, only how many files are under snow and how old the oldest snow is.</p>
+
+<h2>What doesn't it do?</h2>
+<ul>
+<li>It never moves, deletes, renames or changes any file.</li>
+<li>It doesn't connect to the internet. No data ever leaves your computer.</li>
+<li>No analytics, telemetry, ads or accounts.</li>
+</ul>
+
+<h2>Deleting</h2>
+<p>Uninstalling the app and deleting the <code>com.yasinsigirci.kartuttu</code> folder above removes everything. Images you saved stay in the <code>Pictures\Snowed In</code> folder; delete them if you like.</p>
+
+<h2>Contact</h2>
+<p>yasinsigirci.com.tr</p>
+</section>
+
+<hr>
+
+<section id="tr" lang="tr">
+<h1>Kar Tuttu · Gizlilik</h1>
+<p class="date">Son güncelleme: 18 Kasım 2026</p>
+<p>Kar Tuttu, uzun süredir dokunmadığın masaüstü dosyalarının üstüne kar çizen bir masaüstü uygulamasıdır. Bütün işini bilgisayarının içinde yapar.</p>
+
+<h2>Neye bakar?</h2>
+<ul>
+<li><strong>Masaüstü simgelerinin konumu ve kutusu.</strong> Windows'un kendi Shell arayüzünden (<code>IFolderView</code>) ve ekran okuyucuların kullandığı erişilebilirlik arayüzünden (UI Automation) salt okunur. Simge adları yalnızca bu iki listeyi eşleştirmek için bellekte kullanılır, hiçbir yere yazılmaz. Simgelerin dizilimi değiştirilmez.</li>
+<li><strong>Dosyaların tarihleri.</strong> Masaüstündeki her öğenin son değiştirilme ve oluşturulma tarihi. Dosyaların içi hiçbir zaman açılmaz ya da okunmaz.</li>
+<li><strong>İmlecin konumu.</strong> Sadece "imleç karın üstünde mi?" sorusu için koordinat. Tıklamalar, tuşlar ve yazdıkların dinlenmez; klavye ya da fare hook'u yoktur.</li>
+</ul>
+
+<h2>Ne saklar?</h2>
+<p>Sadece senin bilgisayarında, <code>%APPDATA%\com.yasinsigirci.kartuttu\settings.json</code> dosyasında:</p>
+<ul>
+<li>Ayarların: karın başlama süresi, kısayollara kar yağıp yağmayacağı, ses, gizli/görünür, Windows ile başlat.</li>
+<li>Kürediğin yığınlar, küreme tarihi ve aynı yığını kaç kez üst üste kürediğin. Dosya adı ya da yolu açık metin olarak tutulmaz; yolun kısa bir özeti (64 bit hash) tutulur.</li>
+</ul>
+<p>Aynı klasörde küçük bir hata kaydı (<code>log.txt</code>, en fazla iki dosya, toplam yaklaşık 128 KB) tutulur: uygulamanın açıldığı an ve sürümü, bir şey ters giderse hata iletisi. Dosya adı ya da yolu yazılmaz. Hiçbir yere gönderilmez; sorun bildirirken istersen kendin eklersin.</p>
+<p>"Paylaşım görseli: kaydet ve kopyala" dediğinde <code>Resimler\Kar Tuttu</code> klasörüne iki PNG yazılır (gönderi ve hikâye boyutu), gönderi boyutundaki panoya da kopyalanır. Bu görsellerde dosya adı yoktur, sadece kaç dosyanın karda olduğu ve en eski karın kaç günlük olduğu yazar.</p>
+
+<h2>Ne yapmaz?</h2>
+<ul>
+<li>Hiçbir dosyayı taşımaz, silmez, yeniden adlandırmaz ya da değiştirmez.</li>
+<li>İnternete bağlanmaz. Hiçbir veri bilgisayarından çıkmaz.</li>
+<li>Analitik, telemetri, reklam, hesap yoktur.</li>
+</ul>
+
+<h2>Silmek</h2>
+<p>Uygulamayı kaldırmak ve yukarıdaki <code>com.yasinsigirci.kartuttu</code> klasörünü silmek her şeyi temizler. Kaydettiğin görseller <code>Resimler\Kar Tuttu</code> klasöründe kalır, istersen silebilirsin.</p>
+
+<h2>İletişim</h2>
+<p>yasinsigirci.com.tr</p>
+</section>
+</body>
+</html>
